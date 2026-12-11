@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every field $F$ and every $\\omega\\in F$ satisfying $\\omega^2+\\omega+1=0$",
+      "id": "field-and-root",
+      "lean_fragment": "∀ (F : Type*) [Field F] (omega : F),\n    omega ^ 2 + omega + 1 = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_F$ be the four-dimensional algebra with basis $1,P,R,S$. Its product is the commutative bilinear extension of the table in which $1$ is the unit, $P^2=P$, $R^2=R$, $S^2=S$, $PR=P$, $PS=S$ and $RS=R$.",
+      "id": "algebra-and-product",
+      "lean_fragment": "    let product : (Fin 4 → F) → (Fin 4 → F) → (Fin 4 → F) :=\n      fun x y =>\n        ![x 0 * y 0,\n          x 0 * y 1 + x 1 * y 0 + x 1 * y 1 + x 1 * y 2 + x 2 * y 1,\n          x 0 * y 2 + x 2 * y 0 + x 2 * y 2 + x 2 * y 3 + x 3 * y 2,\n          x 0 * y 3 + x 3 * y 0 + x 3 * y 3 + x 1 * y 3 + x 3 * y 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomial is a finite $F$-linear combination of bracketed products, each containing every variable exactly once.",
+      "id": "multilinear-witness",
+      "lean_fragment": "    ∃ (arity termCount : ℕ) (coeff : Fin termCount → F)\n      (monomial : Fin termCount → RpsImageMonomial arity),\n      let multiplicity : Fin arity → RpsImageMonomial arity → ℕ :=\n        fun index =>\n          RpsImageMonomial.rec (motive := fun _ => ℕ)\n            (fun leaf => if leaf = index then 1 else 0)\n            (fun _ _ left right => left + right)\n      let evaluateMonomial : (Fin arity → Fin 4 → F) → RpsImageMonomial arity → Fin 4 → F :=\n        fun values =>\n          RpsImageMonomial.rec (motive := fun _ => Fin 4 → F)\n            values (fun _ _ left right => product left right)\n      let evaluate : (Fin arity → Fin 4 → F) → Fin 4 → F :=\n        fun values => ∑ i : Fin termCount, coeff i • evaluateMonomial values (monomial i)\n      0 < arity ∧\n        (∀ (i : Fin termCount) (j : Fin arity), multiplicity j (monomial i) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose image on $M_F$ is exactly the indicated line?",
+      "id": "evaluation-domain",
+      "lean_fragment": "      let evaluateMonomial : (Fin arity → Fin 4 → F) → RpsImageMonomial arity → Fin 4 → F :=\n        fun values =>\n          RpsImageMonomial.rec (motive := fun _ => Fin 4 → F)\n            values (fun _ _ left right => product left right)\n      let evaluate : (Fin arity → Fin 4 → F) → Fin 4 → F :=\n        fun values => ∑ i : Fin termCount, coeff i • evaluateMonomial values (monomial i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n  \\{p(a_1,\\ldots,a_m):a_1,\\ldots,a_m\\in M_F\\}\n  = F(P+\\omega R+\\omega^2S).\n$$",
+      "id": "exact-line-image",
+      "lean_fragment": "Set.range evaluate = Set.range (fun c : F => c • direction)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In characteristic three this asks for the line $F(P+R+S)$. In any other characteristic with a primitive cube root of unity in $F$, the two choices of root ask for the two lines $F(P+\\omega R+\\omega^2S)$ and $F(P+\\omega^2R+\\omega S)$.",
+      "id": "characteristic-and-root-choices",
+      "lean_fragment": "let direction : Fin 4 → F := ![0, 1, omega, omega ^ 2]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b92dded9f6b9b20c8267ca1c5242980d0c5617f4",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses realization as equality of two sets. It encodes the multiplication in four coordinates and evaluates bracketed monomials with one occurrence of each variable before taking the finite linear combination.",
+      "credit": "Sergey Malev and Coby Pines classified the possible images in Theorem Three and raised the realization question in Section Four of their June 2020 preprint. Remark Nine gives a necessary identity on the trace-zero and scalar-part-zero subalgebra in the primitive cube root case outside characteristic three.",
+      "motivation": "The image classification for the unital rock paper scissors algebra leaves open whether its candidate one-dimensional lines occur as entire value sets of multilinear polynomials over the given coefficient field.",
+      "statement": "For every field $F$ and every $\\omega\\in F$ satisfying $\\omega^2+\\omega+1=0$, is there an integer $m\\geq 1$ and a multilinear commutative non-associative polynomial $p(x_1,\\ldots,x_m)$ over $F$ whose image on $M_F$ is exactly the indicated line?\n$$\n  \\{p(a_1,\\ldots,a_m):a_1,\\ldots,a_m\\in M_F\\}\n  = F(P+\\omega R+\\omega^2S).\n$$\nIn characteristic three this asks for the line $F(P+R+S)$. In any other characteristic with a primitive cube root of unity in $F$, the two choices of root ask for the two lines $F(P+\\omega R+\\omega^2S)$ and $F(P+\\omega^2R+\\omega S)$.",
+      "title": "One-dimensional multilinear polynomial images in the unital rock–paper–scissors algebra"
+    },
+    "zh": {
+      "contribution": "形式化以四个坐标给出代数乘法，逐棵括号树求值并取有限线性组合，要求每个变量在每个单项式内恰出现一次。目标用两个值域的集合相等表达实现。",
+      "credit": "Sergey Malev 与 Coby Pines 在二〇二〇年六月的预印本中于定理三分类可能的像，并在第四节提出一维像实现问题。第六节备注九在特征不为三且系数域含本原三次单位根时，给出限制到迹和标量部分均为零的子代数后恒等为零的必要条件。",
+      "motivation": "带幺石头剪刀布代数的多线性像分类给出候选的一维直线，作者随后询问这些直线能否在给定系数域上成为某个多线性多项式的整个取值集。",
+      "statement": "对任意域 $F$ 及任意满足 $\\omega^2+\\omega+1=0$ 的 $\\omega\\in F$，是否存在整数 $m\\geq 1$ 和系数在 $F$ 中的交换、非结合多线性多项式 $p(x_1,\\ldots,x_m)$，使它在 $M_F$ 上的像恰为下列直线？\n$$\n  \\{p(a_1,\\ldots,a_m):a_1,\\ldots,a_m\\in M_F\\}\n  = F(P+\\omega R+\\omega^2S).\n$$\n在特征三时，所求直线为 $F(P+R+S)$。在其他特征下，若 $F$ 含有本原三次单位根，则两个根分别对应直线 $F(P+\\omega R+\\omega^2S)$ 和 $F(P+\\omega^2R+\\omega S)$。",
+      "title": "带幺石头剪刀布代数上的多线性多项式一维像"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223502-CC58-OneDimensionalImagesInUnitalRockPaperScissorsAlgebra",
+  "review_scope": {
+    "boundary_cases": "In characteristic three the only admissible root is one. Outside characteristic three an admissible root and its square are the two primitive cube roots and index the two lines. Fields without an admissible root have no instances of the implication.",
+    "correspondence": {
+      "conclusion": "For every eligible field and chosen root, a polynomial over that field is sought with value set equal to the entire line generated by the corresponding basis combination.",
+      "correspondence": "The order of the coordinates is unit, paper, rock, scissors. The target multiplication has the complete source table as its basis products. Its last equality compares bracketed evaluation to scalar multiplication of the line generator.",
+      "definitions": "Section Two defines the four-dimensional commutative unital algebra, the bracketed polynomial, multilinearity and evaluation over the coefficient field. The target uses coordinate vectors, bracket trees, leaf counts and finite sums.",
+      "hypotheses": "The ambient field is arbitrary. The selected root must satisfy the quadratic displayed in Theorem Three. The witness has positive arity and uses each of its variables exactly once per monomial.",
+      "reviewer": "site-review-toBi97zV0UvSrXwo2FF2pJ-5LAi4uSxe7wuEiocsYm8",
+      "scope": "The target takes the affirmative existence question of Section Four field by field. The characteristic-three instance follows the candidate in Theorem Three. Remark Nine concerns the split case outside characteristic three.",
+      "source_statement": "Section Four on page five of the fixed Malev and Pines preprint asks about realization of the images listed by Theorem Three. Remark Nine on page seven explicitly leaves one-dimensional realization open under the Section Six field hypotheses."
+    },
+    "dependencies": "Sections Two, Three and Four supply the definitions, candidate lines and source question. Section Six describes the root case and the restriction identity. The target imports Mathlib for basic field, vector, sum and set machinery.",
+    "domains": "The variables range over all points of the four-dimensional algebra over the coefficient field, and the scalar parameter ranges over that same field. Both finite and infinite fields are included when the root condition holds.",
+    "nonvacuity": "The paper supplies eligible fields. The target vector has paper coordinate one, so its scalar-multiple range includes zero and a nonzero point. An empty sum therefore cannot satisfy the image equality.",
+    "preparer": "site-publication-b92dded9f6b9b20c8267ca1c5242980d0c5617f4",
+    "reviewer": "site-review-toBi97zV0UvSrXwo2FF2pJ-5LAi4uSxe7wuEiocsYm8",
+    "source_sha256": "8703400dee2570fa894161ea4a383ea536c5ff7a99fd9061e3d52f0b1162a4f7",
+    "target_digest": "b1637df4b24d227c2df54f3fcf903ea9d68b6f52d48555451d7d7868d497d075"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergey Malev",
+      "Coby Pines"
+    ],
+    "locator": "Section Four, page five, asks about realization. Section Six, Remark Nine, page seven, leaves existence open when the field has a primitive cube root of unity and characteristic other than three. Section Three, Theorem Three, pages three and four, specifies the possible lines.",
+    "path": "README.md",
+    "prior_credit": "Sergey Malev and Coby Pines classified the possible images in Theorem Three and posed the one-dimensional realization question in Section Four. In Remark Nine they derived a necessary polynomial identity condition under the hypotheses of Section Six.",
+    "revision": "b92dded9f6b9b20c8267ca1c5242980d0c5617f4",
+    "sha256": "8703400dee2570fa894161ea4a383ea536c5ff7a99fd9061e3d52f0b1162a4f7"
+  },
+  "source_digest": "8703400dee2570fa894161ea4a383ea536c5ff7a99fd9061e3d52f0b1162a4f7",
+  "sources": {
+    "README.md": {
+      "sha256": "8703400dee2570fa894161ea4a383ea536c5ff7a99fd9061e3d52f0b1162a4f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate inductive RpsImageMonomial (arity : ℕ) where\n  | var (index : Fin arity)\n  | mul (left right : RpsImageMonomial arity)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] (omega : F),\n    omega ^ 2 + omega + 1 = 0 →\n    -- Coordinates in the basis one, paper, rock, scissors.\n    let product : (Fin 4 → F) → (Fin 4 → F) → (Fin 4 → F) :=\n      fun x y =>\n        ![x 0 * y 0,\n          x 0 * y 1 + x 1 * y 0 + x 1 * y 1 + x 1 * y 2 + x 2 * y 1,\n          x 0 * y 2 + x 2 * y 0 + x 2 * y 2 + x 2 * y 3 + x 3 * y 2,\n          x 0 * y 3 + x 3 * y 0 + x 3 * y 3 + x 1 * y 3 + x 3 * y 1]\n    let direction : Fin 4 → F := ![0, 1, omega, omega ^ 2]\n    ∃ (arity termCount : ℕ) (coeff : Fin termCount → F)\n      (monomial : Fin termCount → RpsImageMonomial arity),\n      let multiplicity : Fin arity → RpsImageMonomial arity → ℕ :=\n        fun index =>\n          RpsImageMonomial.rec (motive := fun _ => ℕ)\n            (fun leaf => if leaf = index then 1 else 0)\n            (fun _ _ left right => left + right)\n      let evaluateMonomial : (Fin arity → Fin 4 → F) → RpsImageMonomial arity → Fin 4 → F :=\n        fun values =>\n          RpsImageMonomial.rec (motive := fun _ => Fin 4 → F)\n            values (fun _ _ left right => product left right)\n      let evaluate : (Fin arity → Fin 4 → F) → Fin 4 → F :=\n        fun values => ∑ i : Fin termCount, coeff i • evaluateMonomial values (monomial i)\n      0 < arity ∧\n        (∀ (i : Fin termCount) (j : Fin arity), multiplicity j (monomial i) = 1) ∧\n        Set.range evaluate = Set.range (fun c : F => c • direction)\n",
+    "state": "preparing",
+    "target_digest": "b1637df4b24d227c2df54f3fcf903ea9d68b6f52d48555451d7d7868d497d075"
+  },
+  "target_id": "proposition"
+}

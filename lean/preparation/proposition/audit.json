@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In characteristic three the quadratic is the square of the difference from one. Without a root the implication has no applicable input.",
+      "clause": "field-and-root",
+      "conclusion": "An eligible choice of the element triggers the search for a witness over that particular coefficient field.",
+      "definitions": "The field instance equips the underlying type with the same operations used for the root equation and coefficients.",
+      "dependencies": "Section Two fixes the arbitrary coefficient field and Theorem Three gives the quadratic relation for the line parameter.",
+      "hypotheses": "The displayed quadratic equation is the sole restriction on the chosen element, with the field supplied by the binder.",
+      "nonvacuity": "The root condition holds for one in characteristic three and has two solutions in the complex field highlighted by the paper.",
+      "quantifiers": "The field and its chosen element are universally quantified before the existential polynomial data.",
+      "scope_and_credit": "Malev and Pines formulate the realization question in the general setting of Section Four. Remark Nine revisits the eligible fields of Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product extends bilinearly to arbitrary tuples and works without division by three, including in characteristic three.",
+      "clause": "algebra-and-product",
+      "conclusion": "The unit row and column, three nonunit squares and six ordered mixed products account for all sixteen entries of the table.",
+      "definitions": "The four coordinates are unit, paper, rock and scissors. Each displayed term sends its pair of basis indices to the winner coordinate.",
+      "dependencies": "The basis table is given on pages two and three of Section Two. The coordinate product is used at every multiplication node.",
+      "hypotheses": "The product needs field operations alone. Both orders of every mixed basis pair carry the same destination coordinate.",
+      "nonvacuity": "The four coordinate basis vectors exist over every field and the first is a unit by the displayed coordinate expression.",
+      "quantifiers": "The local product takes every pair of coordinate vectors over the field selected by the outer binder.",
+      "scope_and_credit": "The target uses the whole unital algebra of Malev and Pines. Its coordinate order follows the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count condition applies to arity one, where a tree with one leaf yields a linear monomial. An empty term list is checked by the final range equality.",
+      "clause": "multilinear-witness",
+      "conclusion": "A finite list supplies a bracketed polynomial. Branch swaps preserve evaluation by commutativity, so ordered trees represent the commutative monomials.",
+      "definitions": "A variable leaf contributes one to its own count and zero to the other counts. A binary node adds the counts of its two subtrees.",
+      "dependencies": "The constructors of RpsImageMonomial supply indexed leaves and binary products. The local recursor implements leaf count and bracketed evaluation.",
+      "hypotheses": "The Lean conjunction requires positive arity and imposes count one for every variable in every term, including terms recorded with zero coefficient.",
+      "nonvacuity": "Every finite source polynomial can be listed using its monomials and coefficients. Repeated descriptions can be combined by adding coefficients.",
+      "quantifiers": "Arity, term count, coefficients and trees are existential data chosen after the field and root. Leaf counts are checked for every term and index.",
+      "scope_and_credit": "Section Two defines non-associative multilinearity and Lemma Six states the finite monomial decomposition used in the encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and unit vectors are allowed in any input slot. The applicable root condition keeps its separate role in selecting the requested line.",
+      "clause": "evaluation-domain",
+      "conclusion": "The function supplies the source polynomial value for each full tuple, so taking its range gives the set of all evaluations.",
+      "definitions": "The index family of coordinate vectors is an input tuple. The evaluator reads a leaf at its assigned vector, multiplies at each internal node and sums the weighted evaluations.",
+      "dependencies": "Section Two defines a polynomial image via its associated function on the algebra. Evaluation uses the same arity, trees and coefficient family as the witness.",
+      "hypotheses": "The same field supplies every coefficient, input coordinate and scalar action. The evaluation uses the product fixed by the basis table.",
+      "nonvacuity": "A positive arity admits the tuple of all zero vectors, yielding zero by linearity in the variables and bilinearity of multiplication.",
+      "quantifiers": "Every input assignment ranges over one arbitrary element of the coefficient-field algebra for each variable.",
+      "scope_and_credit": "The source image is taken over the given field in the unital algebra, as in Section Two and the realization question in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar zero gives the zero point and scalar one gives the generator in every eligible characteristic.",
+      "clause": "exact-line-image",
+      "conclusion": "Range equality encodes both inclusion in the displayed line and the attainment of every point on it.",
+      "definitions": "The right-hand range is the set of scalar multiples of the local vector with coordinates zero, one, the root and its square.",
+      "dependencies": "The result uses exact set ranges and coordinate scalar multiplication. The bracketed evaluator and the local direction fix both functions.",
+      "hypotheses": "The witness on the left satisfies the positive-arity and once-per-variable conditions before the range equality is required.",
+      "nonvacuity": "The paper coordinate of the generator is one, making the line genuinely one-dimensional and ruling out a zero value set.",
+      "quantifiers": "For each eligible field and root, the two ranges in the selected witness compare all input tuples and all field scalars.",
+      "scope_and_credit": "Theorem Three names the candidate line and Section Four asks for a polynomial realizing the entire line as its set of values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A field without an eligible root gives no one-dimensional candidate under Theorem Three. The quadratic handles this without a separate field restriction.",
+      "clause": "characteristic-and-root-choices",
+      "conclusion": "For the root one the target gives the sum of the three nonunit basis vectors. Substituting the square of a primitive root exchanges the two displayed lines.",
+      "definitions": "The line generator has paper coordinate one. Its rock and scissors coordinates use the first and second powers of the selected root.",
+      "dependencies": "The normalization follows Theorem Three. The root equation gives the cube relation, and Section Six identifies the two generators up to scaling.",
+      "hypotheses": "In characteristic three an eligible root equals one. In other characteristics every eligible root is primitive of order three.",
+      "nonvacuity": "The generator stays nonzero for each eligible root. Outside characteristic three the distinct rock coordinates distinguish the two normalized lines.",
+      "quantifiers": "The universal root binder covers each available root separately, so the polynomial may depend on the chosen root.",
+      "scope_and_credit": "Section Four motivates the characteristic-three instance. In the split case Section Six gives a restatement and necessary condition credited to the original authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a80bb88d5d19e84a1f72ae86f8be8c298145e7251874a8b43174ac53519ef224",
+  "repository": "lean4human/L4H-20261211-223502-CC58-OneDimensionalImagesInUnitalRockPaperScissorsAlgebra",
+  "reviewer_operation": "site-review-toBi97zV0UvSrXwo2FF2pJ-5LAi4uSxe7wuEiocsYm8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Two of the fixed Malev and Pines preprint supplies the field, algebra table, bracketed polynomial, multilinearity and pointwise image. Theorem Three supplies the root convention and the complete possible one-dimensional lines. Section Four asks whether such images can be realized. Remark Nine revisits the two split-case lines and gives a necessary restriction identity. The six anchored clauses account for every quantifier, the polynomial class and evaluation domain, and exact equality with each applicable line. The polynomial witness follows the field and root, preserving the per-field realization question.",
+  "source_digest": "8703400dee2570fa894161ea4a383ea536c5ff7a99fd9061e3d52f0b1162a4f7",
+  "target_id": "proposition"
+}
