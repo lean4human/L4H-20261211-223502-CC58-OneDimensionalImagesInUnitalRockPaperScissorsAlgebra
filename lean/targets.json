@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223502-CC58-OneDimensionalImagesInUnitalRockPaperScissorsAlgebra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every field $F$ and every $\\omega\\in F$ satisfying $\\omega^2+\\omega+1=0$, is there an integer $m\\geq 1$ and a multilinear commutative non-associative polynomial $p(x_1,\\ldots,x_m)$ over $F$ whose image on $M_F$ is exactly the indicated line?\n$$\n  \\{p(a_1,\\ldots,a_m):a_1,\\ldots,a_m\\in M_F\\}\n  = F(P+\\omega R+\\omega^2S).\n$$\nIn characteristic three this asks for the line $F(P+R+S)$. In any other characteristic with a primitive cube root of unity in $F$, the two choices of root ask for the two lines $F(P+\\omega R+\\omega^2S)$ and $F(P+\\omega^2R+\\omega S)$.",
+          "title": "One-dimensional multilinear polynomial images in the unital rock–paper–scissors algebra",
+          "value": "This asks which of the one-dimensional possibilities in the authors’ image classification are realized by polynomial evaluation on the unital algebra for the coefficient field in question."
+        },
+        "zh": {
+          "statement": "对任意域 $F$ 及任意满足 $\\omega^2+\\omega+1=0$ 的 $\\omega\\in F$，是否存在整数 $m\\geq 1$ 和系数在 $F$ 中的交换、非结合多线性多项式 $p(x_1,\\ldots,x_m)$，使它在 $M_F$ 上的像恰为下列直线？\n$$\n  \\{p(a_1,\\ldots,a_m):a_1,\\ldots,a_m\\in M_F\\}\n  = F(P+\\omega R+\\omega^2S).\n$$\n在特征三时，所求直线为 $F(P+R+S)$。在其他特征下，若 $F$ 含有本原三次单位根，则两个根分别对应直线 $F(P+\\omega R+\\omega^2S)$ 和 $F(P+\\omega^2R+\\omega S)$。",
+          "title": "带幺石头剪刀布代数上的多线性多项式一维像",
+          "value": "本题询问在给定系数域的带幺代数上，作者的像分类中列出的一维直线能否实现为多项式的整个取值集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergey Malev",
+          "Coby Pines"
+        ],
+        "locator": "Section Four, page five, asks about realization. Section Six, Remark Nine, page seven, leaves existence open when the field has a primitive cube root of unity and characteristic other than three. Section Three, Theorem Three, pages three and four, specifies the possible lines.",
+        "path": "README.md",
+        "prior_credit": "Sergey Malev and Coby Pines classified the possible images in Theorem Three and posed the one-dimensional realization question in Section Four. In Remark Nine they derived a necessary polynomial identity condition under the hypotheses of Section Six.",
+        "revision": "b92dded9f6b9b20c8267ca1c5242980d0c5617f4",
+        "sha256": "8703400dee2570fa894161ea4a383ea536c5ff7a99fd9061e3d52f0b1162a4f7"
+      },
+      "state": "preparing",
+      "target_digest": "b1637df4b24d227c2df54f3fcf903ea9d68b6f52d48555451d7d7868d497d075"
+    }
+  }
 }
